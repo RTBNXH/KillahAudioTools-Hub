@@ -1,0 +1,44 @@
+# KillahAudioTools Hub
+
+KAT Marketplace hub page for the Unstoppable domain **KillahAudioTools.hub** —
+marketplace, inscriptions, and Runes front end for Killah Audio Tools (K.A.T.),
+part of RTBNXH (Recording Tools By NextHustle).
+
+Built by DeWayn, Pioneer & Creator, RTBNXH. Next Hustle since 1997.
+
+## Latest
+
+- 2026-12-17 — Initial hub page created and repo published.
+
+## Files
+
+- `index.html` — the hub page (hosting entry point)
+- `KillahAudioTools_Hub.html` — original file, identical copy
+
+## Uploading to KillahAudioTools.hub (Unstoppable Domains)
+
+DeWayn uploads this himself:
+
+1. Sign in at unstoppabledomains.com and open **KillahAudioTools.hub**.
+2. Go to the domain's **Website** / IPFS hosting section.
+3. Upload `index.html` (single self-contained file, no external assets).
+4. Confirm/pin the IPFS hash and save. Resolution can take a while to propagate.
+5. Note: `.hub` is an Unstoppable domain — it resolves via their registry/IPFS
+   and supporting browsers/extensions, not standard DNS. It is a front door,
+   not a live API endpoint.
+
+## Honest status
+
+- This is a UI hub/prototype. Wallet adapter, indexer, and transaction
+  settlement are **not connected yet** — the page says so in its own notices.
+- Sample asset cards with example prices (e.g. 18.5 KAT) and truncated sample
+  IDs are **placeholder/demo data**, not real listings or market prices.
+  KAT is not listed and has no market price.
+- KAT mainnet is **not live**. The network selector includes a Mainnet option
+  for layout purposes; the live network today is the KAT testnet, and testnet
+  coins have no value.
+- Nothing on this page broadcasts transactions or moves funds.
+
+## License
+
+AGPLv3 — see `LICENSE`.

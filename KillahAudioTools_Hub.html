@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KillahAudioTools.hub | KAT Marketplace</title>
+<style>
+:root{--bg:#080a0d;--panel:#10141a;--panel2:#151b23;--line:#252d38;--text:#f1f4f8;--muted:#8e9aaa;--red:#ed303b;--red2:#a91622;--cyan:#5de2f2;--green:#57d59a;--gold:#e9b65a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#261015 0,#080a0d 42%);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#171d25;color:var(--text);border-radius:9px;padding:10px 14px;transition:.16s}button:hover{border-color:#586575;background:#202833}button.primary{background:var(--red);border-color:var(--red);font-weight:700;color:#fff}button.primary:hover{background:#ff4650}button.ghost{background:transparent}.shell{max-width:1440px;margin:auto;padding:22px 26px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#f33,#85101c);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 0 22px #ed303b35}.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.7px;margin-top:3px}
+.header-right{display:flex;gap:10px;align-items:center}.network{font-size:12px;color:var(--green);padding:8px 11px;border:1px solid #28553f;border-radius:20px;background:#102018}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:24px;padding-top:24px}.sidebar{position:sticky;top:18px;align-self:start;background:#0d1116;border:1px solid var(--line);border-radius:14px;padding:15px}.side-label{font-size:10px;color:#687585;letter-spacing:1.6px;font-weight:800;padding:8px 10px}.navbtn{display:flex;width:100%;align-items:center;gap:11px;text-align:left;border:0;background:transparent;color:#a9b4c1;padding:12px 10px;margin:3px 0}.navbtn .ico{width:22px;text-align:center;font-size:17px}.navbtn.active{background:#281419;color:#fff;border:1px solid #5c242c}.navbtn.active .ico{color:var(--red)}.navbtn:hover{background:#171d25}.side-foot{margin-top:20px;border-top:1px solid var(--line);padding:15px 10px 5px;color:var(--muted);font-size:11px}
+main{min-width:0}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;letter-spacing:1.8px;color:var(--red);font-weight:800;text-transform:uppercase}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.page-head h2{font-size:30px;letter-spacing:-.8px;margin:5px 0 7px}.page-head p{margin:0;color:var(--muted);max-width:680px}.head-actions{display:flex;gap:9px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 25px}.stat{background:linear-gradient(145deg,#141a22,#0f1319);border:1px solid var(--line);border-radius:12px;padding:16px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:6px}.stat small{color:var(--green);font-size:11px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:18px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-title h3{margin:0;font-size:15px}.panel-title span{color:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{flex:1;min-width:180px}.search input,.field input,.field select,.field textarea{width:100%;background:#090d12;border:1px solid #2b3541;border-radius:9px;padding:11px 12px;color:var(--text);outline:none}.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}.toolbar select{background:#090d12;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:10px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.asset{background:#0b0f14;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.asset-art{height:112px;background:radial-gradient(circle at 50% 30%,#53202a,#16131a 58%,#0a0d12);display:grid;place-items:center;font-size:32px;font-weight:900;color:#ef4450;text-shadow:0 0 18px #f33a55}.asset-art.blue{background:radial-gradient(circle at 50% 30%,#173a54,#101720 65%);color:#6bd4ff}.asset-art.gold{background:radial-gradient(circle at 50% 30%,#4d3a1b,#15130f 65%);color:#e9b65a}.asset-art.green{background:radial-gradient(circle at 50% 30%,#16432e,#101812 65%);color:#57d59a}.asset-body{padding:13px}.asset-body h4{margin:0 0 5px;font-size:13px}.asset-body p{margin:0;color:var(--muted);font-size:11px}.asset-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #202630;margin-top:12px;padding-top:11px;font-size:12px}.price{font-weight:800}.asset-foot button{padding:7px 10px;font-size:11px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th{text-align:left;color:#788596;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;padding:10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #1c242e;font-size:12px}td .sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{font-size:10px;padding:4px 7px;border-radius:5px;background:#17261e;color:var(--green)}.tag.red{background:#2c1519;color:#ff747c}.tag.blue{background:#14232d;color:#7bd6f8}
+.form-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:11px;color:#a4b0bd;font-weight:700}.field small{color:#718091;font-size:10px}.field.full{grid-column:1/-1}.field textarea{resize:vertical;min-height:90px}.checkline{display:flex;gap:9px;align-items:center;color:#aab5c1;font-size:12px;margin:12px 0}.checkline input{accent-color:var(--red)}.preview{background:linear-gradient(160deg,#1c1015,#0c1015 65%);border:1px solid #49212a;border-radius:12px;padding:19px}.preview .preview-icon{height:140px;border-radius:9px;background:radial-gradient(circle,#53232d,#100d12);display:grid;place-items:center;font-size:44px;color:#f34250;margin-bottom:15px}.preview h3{margin:0 0 7px}.preview p{color:var(--muted);font-size:12px}.preview .fee{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.preview .fee:last-of-type{border:0}.notice{background:#111c23;border:1px solid #233d4c;color:#9cc8da;padding:12px;border-radius:9px;font-size:11px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}.step{border:1px solid var(--line);border-radius:10px;padding:13px;background:#0c1015}.step b{display:block;font-size:12px}.step span{font-size:10px;color:var(--muted)}.step.active{border-color:#7b2933;background:#241319}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #303946;border-radius:10px}.toast{position:fixed;bottom:22px;right:22px;background:#17251d;border:1px solid #2f6446;color:#b9f3d0;padding:13px 17px;border-radius:10px;display:none;box-shadow:0 8px 35px #0008;z-index:20}.toast.show{display:block}.footnote{color:#687585;font-size:10px;margin:16px 0}
+@media(max-width:1000px){.layout{grid-template-columns:190px 1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.shell{padding:14px}.layout{display:block}.sidebar{position:static;display:flex;overflow:auto;gap:4px;margin-bottom:17px;padding:8px}.side-label,.side-foot{display:none}.navbtn{width:auto;white-space:nowrap;padding:10px}.navbtn .ico{display:none}.page-head{display:block}.head-actions{margin-top:14px}.form-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.market-grid{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.header-right .network{display:none}}
+@media(max-width:420px){.market-grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="logo">KAT</div><div><h1>KillahAudioTools.hub</h1><small>MARKETPLACE • INSCRIPTION • RUNES</small></div></div>
+ <div class="header-right"><label for="networkSelect" style="color:#8e9aaa;font-size:11px">NETWORK</label><select id="networkSelect" onchange="switchNetwork(this.value)" style="background:#10141a;border:1px solid #303946;color:#f1f4f8;border-radius:20px;padding:9px 12px"><option value="testnet">Testnet</option><option value="mainnet">Mainnet</option></select><span class="network" id="networkBadge">● KAT TESTNET</span><button id="walletBtn" class="primary" onclick="connectWallet()">Connect Wallet</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-label">MARKETPLACE</div>
+  <button class="navbtn active" data-page="overview"><span class="ico">⌂</span> Hub Overview</button>
+  <button class="navbtn" data-page="inscriptions"><span class="ico">▧</span> Inscription Market</button>
+  <button class="navbtn" data-page="runes"><span class="ico">◈</span> Rune Market</button>
+  <div class="side-label">CREATE & DEPLOY</div>
+  <button class="navbtn" data-page="launchpad"><span class="ico">✦</span> Collection Launchpad</button>
+  <button class="navbtn" data-page="inscribe"><span class="ico">＋</span> Inscribe Studio</button>
+  <button class="navbtn" data-page="etch"><span class="ico">⚒</span> Rune Etching</button>
+  <div class="side-label">ACCOUNT</div>
+  <button class="navbtn" data-page="portfolio"><span class="ico">▣</span> My Portfolio</button>
+  <div class="side-foot">KAT HUB<br><span style="color:#46515f">Separate workspaces. Direct routes. No infinite feed.</span></div>
+ </aside>
+ <main>
+  <section class="page active" id="overview">
+   <div class="page-head"><div><div class="eyebrow">KAT DIGITAL ASSET EXCHANGE</div><h2>Build. Inscribe. Trade.</h2><p>A dedicated home for KAT inscriptions, collections, and Runes. Each tool has its own workspace, so you can get straight to the action.</p></div><div class="head-actions"><button onclick="go('inscribe')">＋ Inscribe</button><button class="primary" onclick="go('etch')">⚒ Etch a Rune</button></div></div>
+   <div class="stats"><div class="stat"><label>Marketplace assets</label><strong id="assetCount">1,284</strong><small>Indexed demo data</small></div><div class="stat"><label>Collections</label><strong>42</strong><small>Launchpad-ready</small></div><div class="stat"><label>Rune etchings</label><strong>116</strong><small>KAT testnet sample</small></div><div class="stat"><label>Network</label><strong style="font-size:18px">KAT Testnet</strong><small>Prototype mode</small></div></div>
+   <div class="panel"><div class="panel-title"><h3>Choose a workspace</h3><span>Direct access • Dedicated pages</span></div><div class="market-grid">
+    <div class="asset"><div class="asset-art">▧</div><div class="asset-body"><h4>Inscription Market</h4><p>Browse, list, buy, and track KAT inscriptions.</p><div class="asset-foot"><span>Marketplace</span><button onclick="go('inscriptions')">Open market ↗</button></div></div></div>
+    <div class="asset"><div class="asset-art gold">◈</div><div class="asset-body"><h4>Rune Market</h4><p>Discover etched tokens, mint status, and trading activity.</p><div class="asset-foot"><span>Token exchange</span><button onclick="go('runes')">Open market ↗</button></div></div></div>
+    <div class="asset"><div class="asset-art blue">✦</div><div class="asset-body"><h4>Collection Launchpad</h4><p>Configure drops, mint rules, reveal, and creator payout.</p><div class="asset-foot"><span>Creator tools</span><button onclick="go('launchpad')">Create drop ↗</button></div></div></div>
+    <div class="asset"><div class="asset-art green">＋</div><div class="asset-body"><h4>Inscribe Studio</h4><p>Prepare digital content and inscription transaction details.</p><div class="asset-foot"><span>Inscription tool</span><button onclick="go('inscribe')">Start inscribing ↗</button></div></div></div>
+    <div class="asset"><div class="asset-art">⚒</div><div class="asset-body"><h4>Rune Etching</h4><p>Dedicated rune creation wizard with validation and fee preview.</p><div class="asset-foot"><span>Token creation</span><button onclick="go('etch')">Open etching ↗</button></div></div></div>
+    <div class="asset"><div class="asset-art blue">▣</div><div class="asset-body"><h4>My Portfolio</h4><p>View assets, listings, activity, and creator launches.</p><div class="asset-foot"><span>Wallet workspace</span><button onclick="go('portfolio')">View portfolio ↗</button></div></div></div>
+   </div></div>
+  </section>
+  <section class="page" id="inscriptions">
+   <div class="page-head"><div><div class="eyebrow">SECONDARY MARKET</div><h2>Inscription Market</h2><p>Explore KAT digital inscriptions, inspect details, and access listing or purchase workflows.</p></div><div class="head-actions"><button onclick="go('inscribe')">＋ Create inscription</button></div></div>
+   <div class="panel"><div class="toolbar"><div class="search"><input id="insSearch" placeholder="Search by name, inscription ID, collection…" oninput="filterAssets('ins')"></div><select id="insSort" onchange="filterAssets('ins')"><option value="recent">Recently listed</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><select id="insType" onchange="filterAssets('ins')"><option value="all">All content types</option><option>HTML</option><option>SVG</option><option>Audio</option><option>Image</option></select></div><div class="market-grid" id="insGrid"></div></div>
+  </section>
+  <section class="page" id="runes">
+   <div class="page-head"><div><div class="eyebrow">TOKEN MARKET</div><h2>Rune Market</h2><p>Find KAT runes, review token parameters, and explore minting and transfer status.</p></div><div class="head-actions"><button class="primary" onclick="go('etch')">⚒ Etch a Rune</button></div></div>
+   <div class="panel"><div class="toolbar"><div class="search"><input id="runeSearch" placeholder="Search rune name or symbol…" oninput="filterAssets('rune')"></div><select><option>All Runes</option><option>Mintable</option><option>Completed</option></select><select><option>Recently etched</option><option>Most holders</option><option>Highest volume</option></select></div><div class="table-wrap"><table><thead><tr><th>Rune</th><th>Supply</th><th>Mint status</th><th>Holders</th><th>Last activity</th><th>Action</th></tr></thead><tbody id="runeRows"></tbody></table></div></div>
+  </section>
+  <section class="page" id="launchpad">
+   <div class="page-head"><div><div class="eyebrow">PRIMARY MINT • CREATOR TOOLS</div><h2>Collection Launchpad</h2><p>Configure a collection drop, define mint rules, and preview its public launch page.</p></div><div class="head-actions"><button onclick="toast('Draft saved locally in this prototype.')">Save draft</button></div></div>
+   <div class="steps"><div class="step active"><b>01 · Collection</b><span>Identity and media</span></div><div class="step"><b>02 · Mint rules</b><span>Supply, price, limits</span></div><div class="step"><b>03 · Launch review</b><span>Preview and publish</span></div></div>
+   <div class="form-layout"><div class="panel"><div class="panel-title"><h3>Collection configuration</h3><span>Required fields marked *</span></div><div class="form-grid">
+    <div class="field"><label>Collection name *</label><input id="colName" placeholder="e.g. KAT Genesis Sounds"></div><div class="field"><label>Creator / payout address *</label><input placeholder="KAT wallet address"></div>
+    <div class="field"><label>Total supply *</label><input type="number" min="1" placeholder="1000"></div><div class="field"><label>Mint price (KAT)</label><input type="number" min="0" placeholder="0"></div>
+    <div class="field"><label>Launch date / time</label><input type="datetime-local"></div><div class="field"><label>Per-wallet mint limit</label><input type="number" min="1" placeholder="5"></div>
+    <div class="field"><label>Reveal mode</label><select><option>Post-mint reveal</option><option>Reveal immediately</option><option>Self-select items</option></select></div><div class="field"><label>Mint order</label><select><option>Sequential</option><option>Randomized</option></select></div>
+    <div class="field full"><label>Collection description</label><textarea placeholder="Describe the collection, creator, and provenance…"></textarea></div><div class="field full"><label>Collection image / pre-reveal asset</label><input type="file" accept="image/*"></div>
+   </div><label class="checkline"><input type="checkbox"> Enable whitelist / reserved mint phase</label><label class="checkline"><input type="checkbox"> Allow bulk minting</label><button class="primary" onclick="toast('Launchpad draft validated locally. Connect KAT node and wallet services to publish.')">Validate launch setup →</button></div>
+   <div class="preview"><div class="preview-icon">✦</div><div class="eyebrow">LIVE PREVIEW</div><h3 id="colPreview">Your Collection</h3><p>Creator-owned KAT collection drop. Configure details on the left to shape the launch.</p><div class="fee"><span>Network</span><b>KAT Testnet</b></div><div class="fee"><span>Mint price</span><b>0 KAT</b></div><div class="fee"><span>Supply</span><b>Not set</b></div><div class="notice">Publishing is disabled in this UI prototype until wallet, indexer, and transaction services are connected.</div></div></div>
+  </section>
+  <section class="page" id="inscribe">
+   <div class="page-head"><div><div class="eyebrow">CONTENT → ON-CHAIN ASSET</div><h2>Inscribe Studio</h2><p>A focused inscription workspace. Upload, validate, preview, set destination, then review fees and transaction details.</p></div></div>
+   <div class="steps"><div class="step active"><b>01 · Content</b><span>Choose file and format</span></div><div class="step"><b>02 · Destination</b><span>Wallet and fee selection</span></div><div class="step"><b>03 · Transaction</b><span>Review and sign</span></div></div>
+   <div class="form-layout"><div class="panel"><div class="panel-title"><h3>Inscription payload</h3><span>Single or batch workflow</span></div><div class="form-grid">
+    <div class="field full"><label>Upload content *</label><input id="insFile" type="file" accept="image/*,audio/*,video/*,.html,.svg,.json,.txt,.js,.css"><small>Supported file picker types are illustrative; KAT protocol limits must be verified.</small></div>
+    <div class="field"><label>Content type</label><select id="insMime"><option>Auto-detect</option><option>text/html</option><option>image/svg+xml</option><option>application/json</option><option>audio/mpeg</option><option>image/png</option></select></div><div class="field"><label>Inscription quantity</label><input type="number" min="1" value="1"></div>
+    <div class="field"><label>Recipient address *</label><input placeholder="KAT address receiving the inscription"></div><div class="field"><label>Fee priority</label><select><option>Standard</option><option>Economy</option><option>Fast</option><option>Custom sat/vB</option></select></div>
+    <div class="field full"><label>Parent inscription / collection ID (optional)</label><input placeholder="Link provenance or collection parent"></div>
+   </div><label class="checkline"><input type="checkbox"> Inscribe as a collection item / child asset</label><label class="checkline"><input type="checkbox"> Prepare a batch from multiple selected files</label><button class="primary" onclick="validateInscription()">Validate payload & estimate →</button><p class="footnote">This prototype does not upload, sign, or broadcast files. Those actions require KAT node, wallet, and inscription transaction integration.</p></div>
+   <div class="preview"><div class="preview-icon" id="fileIcon">▧</div><div class="eyebrow">PAYLOAD PREVIEW</div><h3 id="fileName">No file selected</h3><p id="fileMeta">Select a file to display its name, size, and browser-side preview status.</p><div class="fee"><span>Payload size</span><b id="fileSize">—</b></div><div class="fee"><span>Estimated network fee</span><b id="feeEst">Pending</b></div><div class="fee"><span>Transaction state</span><b class="tag red">Draft</b></div><div class="notice">Content hash, fee quote, commit/reveal construction, and final receipt should be computed by trusted KAT services.</div></div></div>
+  </section>
+  <section class="page" id="etch">
+   <div class="page-head"><div><div class="eyebrow">TOKEN DEPLOYMENT • DEDICATED WORKSPACE</div><h2>Rune Etching</h2><p>Create a new KAT Rune through a separate guided workflow. No marketplace feed or distractions on this page.</p></div></div>
+   <div class="steps"><div class="step active"><b>01 · Rune identity</b><span>Name, symbol, divisibility</span></div><div class="step"><b>02 · Tokenomics</b><span>Supply and mint rules</span></div><div class="step"><b>03 · Etch review</b><span>Validate, fee, sign</span></div></div>
+   <div class="form-layout"><div class="panel"><div class="panel-title"><h3>Rune parameters</h3><span>Protocol validation required</span></div><div class="form-grid">
+    <div class="field"><label>Rune name *</label><input id="runeName" placeholder="Unique rune name" oninput="document.getElementById('runePreview').textContent=this.value||'YOUR RUNE'"></div><div class="field"><label>Symbol</label><input maxlength="8" placeholder="e.g. ♪"></div>
+    <div class="field"><label>Divisibility *</label><select><option>0 · Whole units</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></div><div class="field"><label>Premine amount</label><input type="number" min="0" placeholder="0"></div>
+    <div class="field"><label>Initial supply *</label><input type="number" min="0" placeholder="Total units"></div><div class="field"><label>Mint amount per transaction</label><input type="number" min="0" placeholder="0"></div>
+    <div class="field"><label>Mint cap / maximum mints</label><input type="number" min="0" placeholder="0 = no mint"></div><div class="field"><label>Mint window / expiry</label><input type="number" min="0" placeholder="Block height or protocol value"></div>
+    <div class="field full"><label>Etcher / destination address *</label><input placeholder="KAT wallet address"></div>
+   </div><label class="checkline"><input type="checkbox"> I understand etching may be permanent once confirmed</label><button class="primary" onclick="validateEtch()">Validate Rune parameters →</button><p class="footnote">Etching rules, uniqueness checks, transaction encoding, and fee calculations must come from the actual KAT Rune implementation, not client-side assumptions.</p></div>
+   <div class="preview"><div class="preview-icon">◈</div><div class="eyebrow">ETCH PREVIEW</div><h3 id="runePreview">YOUR RUNE</h3><p>Review the token identity and deployment settings before transaction signing.</p><div class="fee"><span>Asset type</span><b>KAT Rune</b></div><div class="fee"><span>Network</span><b>KAT Testnet</b></div><div class="fee"><span>Etch fee</span><b>Node quote required</b></div><div class="fee"><span>Uniqueness</span><b>Not checked</b></div><div class="notice">Final etch review should show the exact encoded transaction, network fee, token rules, and wallet signature request.</div></div></div>
+  </section>
+  <section class="page" id="portfolio">
+   <div class="page-head"><div><div class="eyebrow">WALLET WORKSPACE</div><h2>My Portfolio</h2><p>Your inscriptions, Rune balances, active listings, creator drops, and recent activity in one private account view.</p></div><div class="head-actions"><button class="primary" onclick="connectWallet()">Connect Wallet</button></div></div>
+   <div class="stats"><div class="stat"><label>Owned inscriptions</label><strong>—</strong><small>Connect wallet to load</small></div><div class="stat"><label>Rune balances</label><strong>—</strong><small>Connect wallet to load</small></div><div class="stat"><label>Active listings</label><strong>—</strong><small>Connect wallet to load</small></div><div class="stat"><label>Creator launches</label><strong>—</strong><small>Connect wallet to load</small></div></div>
+   <div class="panel"><div class="empty">Connect a KAT-compatible wallet to query portfolio assets and activity.<br><br><button onclick="connectWallet()">Connect wallet</button></div></div>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const assets=[
+{name:"KAT Genesis Audio",id:"kat1i…9a21",type:"Audio",collection:"Genesis Sounds",price:18.5,art:"♫",tone:"gold"},
+{name:"Guardian Vector #005",id:"kat1i…12fc",type:"SVG",collection:"Five Guardians",price:7.2,art:"◈",tone:"blue"},
+{name:"Killah Studio UI",id:"kat1i…ac44",type:"HTML",collection:"RTBNXH Tools",price:35,art:"K",tone:""},
+{name:"APEX PRIME Core",id:"kat1i…a007",type:"Image",collection:"Five Guardians",price:22,art:"✦",tone:"green"},
+{name:"BAW Synth Module",id:"kat1i…1de8",type:"HTML",collection:"Audio Engines",price:14,art:"▣",tone:"blue"},
+{name:"KAT Panther Emblem",id:"kat1i…ff20",type:"SVG",collection:"KAT Genesis",price:4.5,art:"K",tone:""}
+];
+const runes=[["KAT•SOUND","K♪","21,000,000","Open","1,240"],["RTBNXH","R","1,000,000","Complete","482"],["KILLAH","K","500,000","Minting","307"],["APEX","A","88,888","Open","196"],["GENESIS","G","21,000","Complete","94"]];
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function card(a){return `<div class="asset"><div class="asset-art ${a.tone}">${a.art}</div><div class="asset-body"><h4>${a.name}</h4><p>${a.collection} · ${a.type}<br>${a.id}</p><div class="asset-foot"><span class="price">${a.price} KAT</span><button onclick="toast('Listing details and wallet settlement integration pending.')">View / Buy</button></div></div>`}
+function renderIns(list=assets){document.getElementById('insGrid').innerHTML=list.map(card).join('')||'<div class="empty">No assets match this search.</div>'}
+function filterAssets(kind){if(kind==='ins'){let q=document.getElementById('insSearch').value.toLowerCase(),t=document.getElementById('insType').value,s=document.getElementById('insSort').value;let l=assets.filter(a=>(a.name+a.id+a.collection).toLowerCase().includes(q)&&(t==='all'||a.type===t));if(s==='low')l.sort((a,b)=>a.price-b.price);if(s==='high')l.sort((a,b)=>b.price-a.price);renderIns(l)}else{let q=document.getElementById('runeSearch').value.toLowerCase();renderRunes(runes.filter(r=>r[0].toLowerCase().includes(q)))}}
+function renderRunes(list=runes){document.getElementById('runeRows').innerHTML=list.map(r=>`<tr><td><b>${r[0]}</b><span class="sub">${r[1]} · KAT Rune</span></td><td>${r[2]}</td><td><span class="tag ${r[3]==='Complete'?'blue':''}">${r[3]}</span></td><td>${r[4]}</td><td><span class="sub">Recent block activity</span></td><td><button onclick="toast('Rune detail, mint, and trade services not connected yet.')">View</button></td></tr>`).join('')||'<tr><td colspan="6">No matching Runes.</td></tr>'}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>el.classList.remove('show'),3500)}
+let activeNetwork='testnet';
+function switchNetwork(network){
+ activeNetwork=network;
+ const label=network==='mainnet'?'KAT MAINNET':'KAT TESTNET';
+ const badge=document.getElementById('networkBadge');
+ badge.textContent='● '+label;
+ badge.style.color=network==='mainnet'?'#e9b65a':'#57d59a';
+ badge.style.borderColor=network==='mainnet'?'#66502b':'#28553f';
+ badge.style.background=network==='mainnet'?'#241c10':'#102018';
+ document.querySelectorAll('.preview .fee b').forEach(el=>{if(el.textContent.includes('KAT Testnet'))el.textContent=label;});
+ toast('Selected '+label+'. Connect the matching KAT node, indexer, and wallet network before using live transactions.');
+}
+function connectWallet(){toast('Wallet adapter not connected. Selected network: '+(activeNetwork==='mainnet'?'KAT Mainnet':'KAT Testnet')+'. Wallet/network validation is required before transactions.')}
+document.getElementById('colName').addEventListener('input',e=>document.getElementById('colPreview').textContent=e.target.value||'Your Collection');
+document.getElementById('insFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;document.getElementById('fileName').textContent=f.name;document.getElementById('fileSize').textContent=(f.size/1024).toFixed(2)+' KB';document.getElementById('fileMeta').textContent=f.type||'Unknown MIME type';document.getElementById('fileIcon').textContent=f.type.startsWith('audio')?'♫':f.type.startsWith('image')?'▧':'</>';document.getElementById('feeEst').textContent='Awaiting KAT node quote';});
+function validateInscription(){let f=document.getElementById('insFile').files[0];if(!f){toast('Choose a file before validating.');return}toast(`File selected: ${f.name} (${(f.size/1024).toFixed(1)} KB). Backend protocol and fee validation required.`)}
+function validateEtch(){let n=document.getElementById('runeName').value.trim();if(!n){toast('Enter a Rune name first.');return}toast(`Rune draft “${n}” ready for protocol-level validation. No transaction broadcast.`)}
+renderIns();renderRunes();
+</script>
+</body>
+</html>
