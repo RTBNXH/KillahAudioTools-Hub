@@ -11,6 +11,8 @@ Built by DeWayn, Pioneer & Creator, RTBNXH. Next Hustle since 1997.
 
 ## Latest
 
+- **2026-12-29 — KATRUNES / Katoshi terminology:** KAT fungible assets display as **KATRUNES** (singular **KatRune**), inscriptions as **Katordinals**, smallest unit **Katoshi** (1 KAT = 100,000,000 Katoshi), fees **Katoshi/vB** (BTC keeps sat), **Rare KATs** (`rare-sats` API aliases kept). Asset selector: KAT / KatRunes / Katordinals / KATLAS / characters / domains (.kat/.kom/.rom/.8ie), protected UTXOs, PSBT safety, TV watch-only. Display only — `/runes` canonical, `/katrunes` alias pending gateway deploy. Spec: [KATRUNES.md](https://github.com/RTBNXH/Killah-Audio-Tools/blob/main/KATRUNES.md). Testnet live, no value; **mainnet NO-GO** until independent review.
+
 - 2026-12-17 — Initial hub page created and repo published.
 
 ## Files
